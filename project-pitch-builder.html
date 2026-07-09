@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Pitch Builder | IncomeAIHub</title>
+<meta name="description" content="AI se seconds mein winning project pitch banayein — Upwork, Fiverr, LinkedIn ya Cold Email ke liye.">
+
+<!-- AdSense Placeholder: replace with real client ID before publishing -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0a0b0f;
+  --bg-elevated:#12141c;
+  --bg-card:#161923;
+  --border:#242835;
+  --border-soft:#1c1f2a;
+  --text:#eef0f6;
+  --text-dim:#9198ac;
+  --text-faint:#5c6478;
+  --gold:#e0b15c;
+  --gold-soft:#f0d9a8;
+  --emerald:#4fd1a5;
+  --violet:#a68cf0;
+  --danger:#e8697a;
+  --radius:14px;
+  --radius-sm:8px;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'DM Mono',monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(166,140,240,0.08), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(79,209,165,0.06), transparent 45%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.55;
+}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+::selection{ background:var(--gold); color:#0a0b0f; }
+
+a{color:inherit;}
+button{font-family:inherit; cursor:pointer;}
+input, select, textarea{font-family:inherit;}
+
+.wrap{ max-width:1080px; margin:0 auto; padding:0 20px; }
+
+/* ---------- Header ---------- */
+header{
+  border-bottom:1px solid var(--border-soft);
+  padding:18px 0;
+  position:sticky; top:0; z-index:40;
+  background:rgba(10,11,15,0.85);
+  backdrop-filter:blur(14px);
+}
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:18px; letter-spacing:0.2px;}
+.brand-mark{
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),var(--violet));
+  display:flex; align-items:center; justify-content:center;
+  color:#0a0b0f; font-family:var(--font-display); font-weight:800; font-size:15px;
+  flex-shrink:0;
+}
+.brand-sub{ font-size:11px; color:var(--text-faint); font-weight:500; font-family:var(--font-mono); letter-spacing:0.5px;}
+.header-actions{ display:flex; align-items:center; gap:10px; }
+.icon-btn{
+  width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+  background:var(--bg-elevated); color:var(--text-dim); display:flex; align-items:center; justify-content:center;
+  font-size:16px; transition:all .15s ease;
+}
+.icon-btn:hover{ color:var(--gold); border-color:var(--gold); }
+.status-pill{
+  font-family:var(--font-mono); font-size:11px; padding:6px 12px; border-radius:100px;
+  border:1px solid var(--border); color:var(--text-dim); display:flex; align-items:center; gap:6px;
+}
+.status-dot{ width:6px; height:6px; border-radius:50%; background:var(--text-faint); }
+.status-pill.unlocked{ border-color:rgba(79,209,165,0.4); color:var(--emerald); }
+.status-pill.unlocked .status-dot{ background:var(--emerald); box-shadow:0 0 8px rgba(79,209,165,0.8); }
+
+/* ---------- Hero ---------- */
+.hero{ padding:56px 0 30px; text-align:center; }
+.eyebrow{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--emerald); display:inline-flex; align-items:center; gap:8px; margin-bottom:18px;
+  border:1px solid rgba(79,209,165,0.25); padding:6px 14px; border-radius:100px; background:rgba(79,209,165,0.06);
+}
+h1{
+  font-family:var(--font-display); font-weight:800; letter-spacing:-0.5px;
+  font-size:clamp(30px, 5vw, 48px); line-height:1.1; margin-bottom:16px;
+}
+h1 span{ background:linear-gradient(90deg,var(--gold),var(--gold-soft)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-sub{ color:var(--text-dim); font-size:16px; max-width:560px; margin:0 auto; }
+.hero-sub b{ color:var(--text); font-weight:600; }
+
+/* ---------- Ad slot ---------- */
+.ad-slot{
+  max-width:1080px; margin:24px auto; padding:0 20px;
+}
+.ad-slot-inner{
+  border:1px dashed var(--border); border-radius:var(--radius-sm); background:var(--bg-elevated);
+  color:var(--text-faint); font-family:var(--font-mono); font-size:11px; text-align:center;
+  padding:10px; letter-spacing:0.5px;
+}
+
+/* ---------- Layout ---------- */
+.builder{ padding:20px 0 60px; }
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+@media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
+
+.card{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:26px; position:relative; overflow:hidden;
+}
+.card-title{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:20px; }
+.card-title .num{
+  width:24px; height:24px; border-radius:7px; background:rgba(224,177,92,0.12); color:var(--gold);
+  font-family:var(--font-mono); font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+
+.field{ margin-bottom:16px; }
+.field label{ display:block; font-size:12.5px; font-weight:600; color:var(--text-dim); margin-bottom:7px; }
+.field label .req{ color:var(--gold); }
+.field-hint{ font-size:11.5px; color:var(--text-faint); margin-top:5px; }
+
+input[type=text], input[type=number], select, textarea{
+  width:100%; background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:11px 13px; color:var(--text); font-size:14px; transition:border-color .15s ease, box-shadow .15s ease;
+}
+input::placeholder, textarea::placeholder{ color:var(--text-faint); }
+input:focus, select:focus, textarea:focus{
+  outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(224,177,92,0.12);
+}
+textarea{ resize:vertical; min-height:96px; line-height:1.5; }
+
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:480px){ .row2{ grid-template-columns:1fr; } }
+
+.chip-group{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-dim);
+  padding:8px 14px; border-radius:100px; font-size:13px; font-weight:500; transition:all .15s ease;
+}
+.chip.active{ border-color:var(--gold); color:var(--gold); background:rgba(224,177,92,0.08); }
+.chip:hover{ border-color:var(--text-dim); }
+
+.gen-btn{
+  width:100%; margin-top:6px; padding:15px; border:none; border-radius:var(--radius-sm);
+  background:linear-gradient(90deg,var(--gold),var(--gold-soft)); color:#141008; font-weight:700; font-size:15px;
+  font-family:var(--font-display); display:flex; align-items:center; justify-content:center; gap:9px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.gen-btn:hover{ transform:translateY(-1px); box-shadow:0 8px 24px rgba(224,177,92,0.25); }
+.gen-btn:disabled{ opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; }
+.gen-btn .spinner{
+  width:15px; height:15px; border:2px solid rgba(20,16,8,0.35); border-top-color:#141008; border-radius:50%;
+  animation:spin .7s linear infinite; display:none;
+}
+.gen-btn.loading .spinner{ display:inline-block; }
+.gen-btn.loading .btn-label{ display:none; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.usage-note{ font-size:11.5px; color:var(--text-faint); text-align:center; margin-top:10px; font-family:var(--font-mono); }
+.usage-note b{ color:var(--gold); }
+
+/* ---------- Output ---------- */
+.output-card{ min-height:420px; display:flex; flex-direction:column; }
+.output-empty{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  color:var(--text-faint); gap:12px; padding:40px 20px;
+}
+.output-empty .icon{ font-size:34px; opacity:0.6; }
+.output-empty p{ font-size:13.5px; max-width:280px; }
+
+.variant-tabs{ display:flex; gap:8px; margin-bottom:14px; }
+.variant-tab{
+  flex:1; padding:9px; border-radius:8px; border:1px solid var(--border); background:var(--bg-elevated);
+  color:var(--text-dim); font-size:12.5px; font-weight:600; text-align:center; transition:all .15s ease;
+}
+.variant-tab.active{ border-color:var(--emerald); color:var(--emerald); background:rgba(79,209,165,0.08); }
+
+.pitch-output{
+  background:var(--bg-elevated); border:1px solid var(--border-soft); border-radius:var(--radius-sm);
+  padding:16px; font-size:14px; line-height:1.7; color:var(--text); white-space:pre-wrap;
+  min-height:220px; max-height:420px; overflow-y:auto; width:100%; resize:vertical; font-family:var(--font-body);
+}
+.pitch-meta{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11.5px; color:var(--text-faint); font-family:var(--font-mono); }
+
+.output-actions{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.action-btn{
+  flex:1; min-width:110px; padding:11px; border-radius:8px; border:1px solid var(--border); background:var(--bg-elevated);
+  color:var(--text); font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:all .15s ease;
+}
+.action-btn:hover{ border-color:var(--gold); color:var(--gold); }
+.action-btn.primary{ border-color:rgba(79,209,165,0.4); color:var(--emerald); }
+.action-btn.primary:hover{ background:rgba(79,209,165,0.08); }
+
+/* ---------- History ---------- */
+.history-section{ margin-top:24px; }
+.history-list{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.history-item{
+  border:1px solid var(--border); background:var(--bg-elevated); border-radius:var(--radius-sm); padding:13px 15px;
+  display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; transition:border-color .15s ease;
+}
+.history-item:hover{ border-color:var(--gold); }
+.history-item-text{ flex:1; min-width:0; }
+.history-item-title{ font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.history-item-sub{ font-size:11px; color:var(--text-faint); font-family:var(--font-mono); margin-top:2px; }
+.history-empty{ color:var(--text-faint); font-size:13px; text-align:center; padding:20px; }
+
+/* ---------- Locked overlay ---------- */
+.locked-overlay{
+  position:absolute; inset:0; background:rgba(10,11,15,0.88); backdrop-filter:blur(3px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:30px; z-index:10; border-radius:var(--radius); gap:10px;
+}
+.locked-overlay .lock-icon{ font-size:28px; }
+.locked-overlay h3{ font-family:var(--font-display); font-size:17px; }
+.locked-overlay p{ color:var(--text-dim); font-size:13px; max-width:280px; }
+
+/* ---------- Pricing / Unlock ---------- */
+.pricing{ padding:50px 0 60px; }
+.pricing-card{
+  max-width:520px; margin:0 auto; background:linear-gradient(165deg, var(--bg-card), var(--bg-elevated));
+  border:1px solid var(--gold); border-radius:18px; padding:36px; text-align:center; position:relative; overflow:hidden;
+}
+.pricing-card::before{
+  content:''; position:absolute; top:-40%; left:-10%; width:60%; height:180%;
+  background:radial-gradient(circle, rgba(224,177,92,0.14), transparent 70%); pointer-events:none;
+}
+.pricing-badge{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gold);
+  border:1px solid rgba(224,177,92,0.3); padding:5px 12px; border-radius:100px; display:inline-block; margin-bottom:16px;
+}
+.price-tag{ font-family:var(--font-display); font-size:44px; font-weight:800; margin:8px 0 4px; }
+.price-tag span{ font-size:16px; color:var(--text-faint); font-weight:500; }
+.pricing-old{ color:var(--text-faint); text-decoration:line-through; font-size:14px; }
+.pricing-features{ text-align:left; margin:24px 0; display:flex; flex-direction:column; gap:10px; }
+.pricing-features li{ list-style:none; display:flex; align-items:flex-start; gap:10px; font-size:13.5px; color:var(--text-dim); }
+.pricing-features li::before{ content:'✓'; color:var(--emerald); font-weight:700; flex-shrink:0; }
+.unlock-btn{
+  width:100%; padding:16px; border:none; border-radius:10px; background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+  color:#141008; font-weight:800; font-family:var(--font-display); font-size:15.5px; margin-top:6px;
+}
+.unlock-btn:hover{ box-shadow:0 10px 28px rgba(224,177,92,0.3); }
+.pricing-footnote{ font-size:11px; color:var(--text-faint); margin-top:12px; font-family:var(--font-mono); }
+
+/* ---------- Modal ---------- */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(6,7,10,0.7); backdrop-filter:blur(4px); z-index:100;
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-backdrop.open{ display:flex; }
+.modal{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:16px; max-width:560px; width:100%;
+  max-height:85vh; overflow-y:auto; padding:28px;
+}
+.modal-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.modal-head h2{ font-family:var(--font-display); font-size:19px; }
+.modal-close{ background:none; border:none; color:var(--text-dim); font-size:22px; line-height:1; }
+.modal-close:hover{ color:var(--gold); }
+.guide-step{ margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border-soft); }
+.guide-step:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.guide-step-num{ font-family:var(--font-mono); color:var(--gold); font-size:12px; margin-bottom:5px; }
+.guide-step h4{ font-size:14.5px; margin-bottom:5px; }
+.guide-step p{ font-size:13px; color:var(--text-dim); }
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+  background:var(--bg-card); border:1px solid var(--emerald); color:var(--text); padding:13px 22px; border-radius:10px;
+  font-size:13.5px; font-weight:600; z-index:200; transition:all .25s ease; display:flex; align-items:center; gap:8px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4); pointer-events:none;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- Footer ---------- */
+footer{ border-top:1px solid var(--border-soft); padding:26px 0; text-align:center; color:var(--text-faint); font-size:12px; font-family:var(--font-mono); }
+footer a{ color:var(--text-dim); text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">PB</div>
+      <div>
+        Project Pitch Builder
+        <div class="brand-sub">INCOMEAIHUB SUITE</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Free Plan</span></span>
+      <button class="icon-btn" id="guideBtn" title="Hindi Guide">हि</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">● AI-Powered · Upwork · Fiverr · LinkedIn · Cold Email</div>
+    <h1>Client ko <span>haan</span> bolne pe majboor<br>karne wala pitch, 30 second mein.</h1>
+    <p class="hero-sub">Apna project detail bharo, AI aapke liye <b>personalized, high-converting proposal</b> likh dega — jo generic template jaisa bilkul nahi lagega.</p>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <div class="ad-slot-inner">Advertisement Space — AdSense Slot (728×90 / Responsive)</div>
+</div>
+
+<main class="builder">
+  <div class="wrap grid">
+
+    <!-- FORM CARD -->
+    <div class="card">
+      <div class="card-title"><span class="num">1</span>Project Details Bharein</div>
+
+      <div class="field">
+        <label>Aapka Naam <span class="req">*</span></label>
+        <input type="text" id="yourName" placeholder="e.g. Mamta Sahu">
+      </div>
+
+      <div class="field">
+        <label>Aapki Skill / Service <span class="req">*</span></label>
+        <input type="text" id="yourSkill" placeholder="e.g. Web Developer, GST Consultant, Graphic Designer">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Client / Company Naam</label>
+          <input type="text" id="clientName" placeholder="e.g. Sharma Traders (optional)">
+        </div>
+        <div class="field">
+          <label>Budget Range</label>
+          <input type="text" id="budget" placeholder="e.g. ₹15,000 – ₹25,000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Platform</label>
+        <div class="chip-group" id="platformChips">
+          <button class="chip active" data-val="Upwork">Upwork</button>
+          <button class="chip" data-val="Fiverr">Fiverr</button>
+          <button class="chip" data-val="LinkedIn">LinkedIn</button>
+          <button class="chip" data-val="Cold Email">Cold Email</button>
+          <button class="chip" data-val="WhatsApp">WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tone</label>
+        <div class="chip-group" id="toneChips">
+          <button class="chip active" data-val="Professional">Professional</button>
+          <button class="chip" data-val="Friendly">Friendly</button>
+          <button class="chip" data-val="Confident">Confident</button>
+          <button class="chip" data-val="Persuasive">Persuasive</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Project Description <span class="req">*</span></label>
+        <textarea id="projectDesc" placeholder="Client ka project kya hai, kya problem solve karni hai, koi specific requirement... jitna detail utna behtar pitch."></textarea>
+        <div class="field-hint">Tip: Client ki job post se 2-3 key lines copy-paste kar do, AI usko pitch mein weave kar dega.</div>
+      </div>
+
+      <div class="field">
+        <label>Pitch Length</label>
+        <div class="chip-group" id="lengthChips">
+          <button class="chip" data-val="Short">Short (Fiverr/DM)</button>
+          <button class="chip active" data-val="Standard">Standard</button>
+          <button class="chip" data-val="Detailed">Detailed</button>
+        </div>
+      </div>
+
+      <button class="gen-btn" id="generateBtn">
+        <span class="spinner"></span>
+        <span class="btn-label">✨ Generate Pitch</span>
+      </button>
+      <div class="usage-note" id="usageNote">Free Plan: <b>2 / 2</b> generations aaj baaki</div>
+    </div>
+
+    <!-- OUTPUT CARD -->
+    <div class="card output-card" id="outputCard">
+      <div class="card-title"><span class="num">2</span>Aapka Pitch</div>
+
+      <div class="output-empty" id="outputEmpty">
+        <div class="icon">📝</div>
+        <p>Form bharo aur "Generate Pitch" dabao — aapka ready-to-send proposal yahan aa jayega.</p>
+      </div>
+
+      <div id="outputFilled" style="display:none; flex:1; display:flex; flex-direction:column;">
+        <div class="variant-tabs" id="variantTabs">
+          <button class="variant-tab active" data-variant="0">Version A</button>
+          <button class="variant-tab" data-variant="1">Version B</button>
+        </div>
+        <textarea class="pitch-output" id="pitchOutput" spellcheck="false"></textarea>
+        <div class="pitch-meta">
+          <span id="wordCount">0 words</span>
+          <span id="genMode">Demo Mode</span>
+        </div>
+        <div class="output-actions">
+          <button class="action-btn primary" id="copyBtn">📋 Copy</button>
+          <button class="action-btn" id="downloadBtn">⬇ Download .txt</button>
+          <button class="action-btn" id="regenBtn">🔄 Regenerate</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY -->
+  <div class="wrap history-section">
+    <div class="card">
+      <div class="card-title"><span class="num">↺</span>Recent Pitches</div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Abhi tak koi pitch generate nahi hua.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot">
+    <div class="ad-slot-inner">Advertisement Space — AdSense Slot (In-feed)</div>
+  </div>
+</main>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="wrap">
+    <div class="pricing-card">
+      <div class="pricing-badge">🔓 Lifetime Unlock</div>
+      <div class="price-tag">₹149 <span>one-time</span></div>
+      <div class="pricing-old">₹499</div>
+      <ul class="pricing-features">
+        <li>Unlimited pitch generations — roz jitna chahiye</li>
+        <li>Dono versions (A/B) har baar — best wala choose karo</li>
+        <li>Detailed + Short pitch length dono unlocked</li>
+        <li>Pitch history — last 20 pitches saved rahenge</li>
+        <li>No watermark / no branding on export</li>
+        <li>Is device pe hamesha ke liye unlock</li>
+      </ul>
+      <button class="unlock-btn" id="unlockBtn">Unlock Lifetime — ₹149</button>
+      <div class="pricing-footnote">Secure payment via Razorpay · One-time · No subscription</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    IncomeAIHub · Project Pitch Builder — Made for Indian Freelancers 🇮🇳 · <a href="#" id="guideLink">Hindi Guide dekhein</a>
+  </div>
+</footer>
+
+<!-- HINDI GUIDE MODAL -->
+<div class="modal-backdrop" id="guideModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📘 Kaise Use Karein</h2>
+      <button class="modal-close" id="closeGuide">&times;</button>
+    </div>
+
+    <div class="guide-step">
+      <div class="guide-step-num">STEP 01</div>
+      <h4>Apni details bharein</h4>
+      <p>Apna naam, skill/service, aur agar pata ho toh client ka naam aur budget bharein. Ye jitna accurate hoga, pitch utna hi personal lagega.</p>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-num">STEP 02</div>
+      <h4>Project description likhein</h4>
+      <p>Client ki job post se 2-3 important lines copy karke paste kar dein. AI usi language aur requirement ko pitch mein use karega — isse pitch generic nahi, targeted lagega.</p>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-num">STEP 03</div>
+      <h4>Platform, Tone aur Length choose karein</h4>
+      <p>Upwork/LinkedIn ke liye Professional tone rakhein, Fiverr/WhatsApp ke liye Friendly ya Short length better rehta hai.</p>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-num">STEP 04</div>
+      <h4>Generate Pitch dabayein</h4>
+      <p>AI 10-15 second mein do versions banayega. Jo pasand aaye use Copy karke seedha client ko bhej dein, ya .txt file download kar lein.</p>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-num">STEP 05</div>
+      <h4>Free Plan Limit</h4>
+      <p>Free plan mein roz 2 pitch generate kar sakte hain. Unlimited generations, dono versions aur history ke liye ₹149 mein lifetime unlock karein — ek baar payment, hamesha ke liye is device pe active.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===================== CONFIG ===================== */
+  const FREE_DAILY_LIMIT = 2;
+  const UNLOCK_KEY = 'ppb_unlocked_v1';
+  const USAGE_KEY = 'ppb_usage_v1';
+  const HISTORY_KEY = 'ppb_history_v1';
+  const RAZORPAY_KEY_ID = 'rzp_live_XXXXXXXXXXXX'; // TODO: replace with real Razorpay key before going live
+  const UNLOCK_AMOUNT_PAISE = 14900; // ₹149
+
+  /* ===================== STATE ===================== */
+  let selectedPlatform = 'Upwork';
+  let selectedTone = 'Professional';
+  let selectedLength = 'Standard';
+  let currentVariants = ['', ''];
+  let activeVariant = 0;
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ===================== UNLOCK / USAGE PERSISTENCE ===================== */
+  function isUnlocked(){
+    try{ return localStorage.getItem(UNLOCK_KEY) === 'true'; }catch(e){ return false; }
+  }
+  function setUnlocked(){
+    try{ localStorage.setItem(UNLOCK_KEY, 'true'); }catch(e){}
+    refreshStatusUI();
+  }
+  function todayKey(){
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  }
+  function getUsage(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(USAGE_KEY) || '{}');
+      if(raw.date !== todayKey()) return { date: todayKey(), count: 0 };
+      return raw;
+    }catch(e){ return { date: todayKey(), count: 0 }; }
+  }
+  function incrementUsage(){
+    const u = getUsage();
+    u.count += 1;
+    try{ localStorage.setItem(USAGE_KEY, JSON.stringify(u)); }catch(e){}
+    refreshStatusUI();
+  }
+  function remainingFree(){
+    return Math.max(0, FREE_DAILY_LIMIT - getUsage().count);
+  }
+
+  function refreshStatusUI(){
+    const pill = $('statusPill');
+    const text = $('statusText');
+    const note = $('usageNote');
+    if(isUnlocked()){
+      pill.classList.add('unlocked');
+      text.textContent = 'Lifetime Unlocked';
+      note.innerHTML = '<b>Unlimited</b> generations active — Lifetime Unlock ✓';
+    } else {
+      pill.classList.remove('unlocked');
+      text.textContent = 'Free Plan';
+      note.innerHTML = `Free Plan: <b>${remainingFree()} / ${FREE_DAILY_LIMIT}</b> generations aaj baaki`;
+    }
+  }
+
+  /* ===================== CHIP SELECTORS ===================== */
+  function setupChipGroup(containerId, onSelect){
+    const container = $(containerId);
+    container.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.chip');
+      if(!btn) return;
+      [...container.children].forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      onSelect(btn.dataset.val);
+    });
+  }
+  setupChipGroup('platformChips', v => selectedPlatform = v);
+  setupChipGroup('toneChips', v => selectedTone = v);
+  setupChipGroup('lengthChips', v => selectedLength = v);
+
+  /* ===================== PITCH GENERATION (DEMO ENGINE) ===================== */
+  const openers = {
+    Professional: (n,s) => `Hi, main ${n} hoon, ek ${s} jo isi tarah ke projects mein specialise karta/karti hoon.`,
+    Friendly: (n,s) => `Hey! Main ${n} — ${s} ke roop mein kaam karta/karti hoon, aapki job post padhkar turant reach out karna zaroori laga.`,
+    Confident: (n,s) => `Main ${n}, ek ${s} hoon, aur seedhe point pe aata/aati hoon — ye project main handle kar sakta/sakti hoon, aur achhe se.`,
+    Persuasive: (n,s) => `Main ${n} hoon — ${s} — aur aapki requirement padhkar clear hai ki ye project bilkul mere expertise mein fit baithta hai.`
+  };
+  const closers = {
+    Upwork: 'Kya hum ek short call schedule kar sakte hain requirements final karne ke liye? Main is week available hoon.',
+    Fiverr: 'Order place karne se pehle agar koi sawal ho toh message karein, main turant reply karta/karti hoon.',
+    LinkedIn: 'Agar ye interest ho toh connect karke details discuss karte hain — mera calendar link bhi share kar sakta/sakti hoon.',
+    'Cold Email': 'Agar ye kaam ki lagti hai toh reply mein bata dein, main ek chhota proposal aur timeline bhej dunga/dungi.',
+    WhatsApp: 'Bas ek line mein bata dein — kab se shuru karna hai? Main ready hoon.'
+  };
+
+  function buildDemoPitch(data, variantSeed){
+    const { name, skill, client, budget, desc, platform, tone, length } = data;
+    const opener = (openers[tone] || openers.Professional)(name, skill);
+    const clientLine = client ? ` ${client} ke liye jo project post kiya gaya hai,` : '';
+    const budgetLine = budget ? ` Budget range (${budget}) bhi aapke plan ke saath fit baithta hai.` : '';
+
+    const bodyCore = variantSeed === 0
+      ? `Aapne likha hai: "${desc.slice(0,180)}${desc.length>180?'…':''}" — isi tarah ke kaam pehle bhi kar chuka/chuki hoon, aur main exactly wahi outcome deliver kar sakta/sakti hoon jo aapko chahiye.${clientLine} Main quality aur deadline dono ko equally priority deta/deti hoon.`
+      : `Job description dekhkar samajh aaya ki aapko ek reliable ${skill.toLowerCase()} chahiye jo "${desc.slice(0,140)}${desc.length>140?'…':''}" jaisi requirement ko efficiently handle kar sake. Yehi mera core strength hai, aur main isse structured tareeke se approach karta/karti hoon — clear milestones, regular updates, aur clean final delivery.`;
+
+    const proof = variantSeed === 0
+      ? `Meri approach simple hai: pehle requirements clearly samajhna, phir ek chhota plan share karna, aur fir execute karna — bina kisi surprises ke.`
+      : `Main portfolio bhi share kar sakta/sakti hoon jisse aap dekh sakein ki similar projects pe kaam kaisa raha hai.`;
+
+    const lengthNote = length === 'Short'
+      ? ''
+      : (length === 'Detailed' ? `\n\n${proof}${budgetLine}` : `${budgetLine}`);
+
+    const closer = closers[platform] || closers.Upwork;
+
+    let pitch = `${opener} ${bodyCore}${lengthNote}\n\n${closer}\n\n— ${name}`;
+
+    if(length === 'Short'){
+      pitch = `${opener} ${bodyCore.slice(0, 220)}${bodyCore.length>220?'…':''}\n\n${closer}\n\n— ${name}`;
+    }
+
+    return pitch.replace(/\s+\n/g,'\n').trim();
+  }
+
+  async function callClaudeAPI(data){
+    // Attempts a live call via a backend proxy (Supabase Edge Function).
+    // Falls back to demo-mode generation if the proxy is unavailable — no API key is ever exposed client-side.
+    try{
+      const prompt = `Write a ${data.length.toLowerCase()} length, ${data.tone.toLowerCase()}-tone freelance project pitch for ${data.platform}.
+Freelancer name: ${data.name}. Skill: ${data.skill}. Client: ${data.client || 'N/A'}. Budget: ${data.budget || 'N/A'}.
+Project description: ${data.desc}
+Write TWO distinct variants, separated by "###VARIANT###". Write entirely in natural Hinglish (Hindi+English mix) matching how Indian freelancers actually message clients. No markdown, no headers, just the pitch text ready to paste.`;
+
+      const res = await fetch('https://YOUR-PROJECT.functions.supabase.co/claude-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tool: 'project-pitch-builder', prompt })
+      });
+      if(!res.ok) throw new Error('proxy unreachable');
+      const json = await res.json();
+      const text = json?.content?.[0]?.text || '';
+      const parts = text.split('###VARIANT###').map(s => s.trim()).filter(Boolean);
+      if(parts.length >= 2) return { variants: [parts[0], parts[1]], live: true };
+      if(parts.length === 1) return { variants: [parts[0], parts[0]], live: true };
+      throw new Error('empty response');
+    }catch(err){
+      // Demo-mode fallback — fully functional offline pitch generator
+      const v0 = buildDemoPitch(data, 0);
+      const v1 = buildDemoPitch(data, 1);
+      return { variants: [v0, v1], live: false };
+    }
+  }
+
+  /* ===================== HISTORY ===================== */
+  function getHistory(){
+    try{ return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }catch(e){ return []; }
+  }
+  function saveToHistory(entry){
+    let hist = getHistory();
+    hist.unshift(entry);
+    const cap = isUnlocked() ? 20 : 5;
+    hist = hist.slice(0, cap);
+    try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); }catch(e){}
+    renderHistory();
+  }
+  function renderHistory(){
+    const hist = getHistory();
+    const list = $('historyList');
+    if(hist.length === 0){
+      list.innerHTML = '<div class="history-empty">Abhi tak koi pitch generate nahi hua.</div>';
+      return;
+    }
+    list.innerHTML = hist.map((h, i) => `
+      <div class="history-item" data-idx="${i}">
+        <div class="history-item-text">
+          <div class="history-item-title">${escapeHtml(h.client || h.skill || 'Untitled Pitch')} — ${escapeHtml(h.platform)}</div>
+          <div class="history-item-sub">${escapeHtml(h.tone)} · ${escapeHtml(h.length)} · ${h.date}</div>
+        </div>
+        <div style="color:var(--text-faint); font-size:16px;">→</div>
+      </div>
+    `).join('');
+    [...list.querySelectorAll('.history-item')].forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const idx = parseInt(el.dataset.idx, 10);
+        const h = hist[idx];
+        currentVariants = h.variants;
+        activeVariant = 0;
+        showOutput();
+        $('genMode').textContent = h.live ? 'Live AI' : 'Demo Mode';
+        toast('Pichla pitch load ho gaya');
+      });
+    });
+  }
+  function escapeHtml(s){
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  /* ===================== OUTPUT RENDERING ===================== */
+  function showOutput(){
+    $('outputEmpty').style.display = 'none';
+    $('outputFilled').style.display = 'flex';
+    renderVariant();
+  }
+  function renderVariant(){
+    $('pitchOutput').value = currentVariants[activeVariant] || '';
+    updateWordCount();
+    [...$('variantTabs').children].forEach((tab,i)=>{
+      tab.classList.toggle('active', i === activeVariant);
+    });
+  }
+  function updateWordCount(){
+    const words = ($('pitchOutput').value.trim().match(/\S+/g) || []).length;
+    $('wordCount').textContent = `${words} words`;
+  }
+
+  $('variantTabs').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.variant-tab');
+    if(!btn) return;
+    const idx = parseInt(btn.dataset.variant, 10);
+    if(idx === 1 && !isUnlocked()){
+      toast('Version B ke liye Lifetime Unlock chahiye 🔒');
+      document.querySelector('.pricing').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    activeVariant = idx;
+    renderVariant();
+  });
+
+  $('pitchOutput').addEventListener('input', updateWordCount);
+
+  /* ===================== GENERATE FLOW ===================== */
+  function validate(){
+    const name = $('yourName').value.trim();
+    const skill = $('yourSkill').value.trim();
+    const desc = $('projectDesc').value.trim();
+    if(!name){ toast('Apna naam bharein'); $('yourName').focus(); return null; }
+    if(!skill){ toast('Apni skill/service bharein'); $('yourSkill').focus(); return null; }
+    if(!desc || desc.length < 15){ toast('Project description thoda detail mein likhein'); $('projectDesc').focus(); return null; }
+
+    let length = selectedLength;
+    if(length !== 'Standard' && !isUnlocked()){
+      toast(`"${length}" length Lifetime Unlock mein available hai — abhi Standard use ho raha hai`);
+      length = 'Standard';
+    }
+
+    return {
+      name, skill,
+      client: $('clientName').value.trim(),
+      budget: $('budget').value.trim(),
+      desc,
+      platform: selectedPlatform,
+      tone: selectedTone,
+      length
+    };
+  }
+
+  $('generateBtn').addEventListener('click', async ()=>{
+    if(!isUnlocked() && remainingFree() <= 0){
+      toast('Aaj ki free limit khatam — Lifetime Unlock karein 🔓');
+      document.querySelector('.pricing').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    const data = validate();
+    if(!data) return;
+
+    const btn = $('generateBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const result = await callClaudeAPI(data);
+    currentVariants = result.variants;
+    activeVariant = 0;
+
+    btn.classList.remove('loading');
+    btn.disabled = false;
+
+    showOutput();
+    $('genMode').textContent = result.live ? 'Live AI' : 'Demo Mode';
+
+    if(!isUnlocked()) incrementUsage();
+
+    saveToHistory({
+      ...data,
+      variants: currentVariants,
+      live: result.live,
+      date: new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short' })
+    });
+
+    toast('Pitch ready hai! 🎉');
+  });
+
+  $('regenBtn').addEventListener('click', ()=> $('generateBtn').click());
+
+  /* ===================== COPY / DOWNLOAD ===================== */
+  $('copyBtn').addEventListener('click', async ()=>{
+    const text = $('pitchOutput').value;
+    if(!text){ toast('Pehle pitch generate karein'); return; }
+    try{
+      await navigator.clipboard.writeText(text);
+      toast('Copy ho gaya! Ab client ko paste kar dein 📋');
+    }catch(e){
+      $('pitchOutput').select();
+      document.execCommand('copy');
+      toast('Copy ho gaya!');
+    }
+  });
+
+  $('downloadBtn').addEventListener('click', ()=>{
+    const text = $('pitchOutput').value;
+    if(!text){ toast('Pehle pitch generate karein'); return; }
+    const blob = new Blob([text], { type:'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pitch-${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast('Download shuru ho gaya');
+  });
+
+  /* ===================== RAZORPAY UNLOCK ===================== */
+  function loadRazorpayScript(){
+    return new Promise((resolve)=>{
+      if(window.Razorpay){ resolve(true); return; }
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.body.appendChild(s);
+    });
+  }
+
+  $('unlockBtn').addEventListener('click', async ()=>{
+    if(isUnlocked()){ toast('Aap already unlocked hain ✓'); return; }
+
+    const btnOriginal = $('unlockBtn').textContent;
+    $('unlockBtn').textContent = 'Loading...';
+    const ok = await loadRazorpayScript();
+    $('unlockBtn').textContent = btnOriginal;
+
+    if(!ok || !window.Razorpay){
+      toast('Payment gateway load nahi hua — internet check karein');
+      return;
+    }
+
+    // NOTE: order_id should be created server-side (Supabase Edge Function) in production
+    // for signature verification. This client-only flow is for demo/testing.
+    const options = {
+      key: RAZORPAY_KEY_ID,
+      amount: UNLOCK_AMOUNT_PAISE,
+      currency: 'INR',
+      name: 'IncomeAIHub',
+      description: 'Project Pitch Builder — Lifetime Unlock',
+      handler: function(response){
+        setUnlocked();
+        toast('Payment successful — Lifetime Unlock active! 🎉');
+        refreshStatusUI();
+      },
+      theme: { color: '#e0b15c' },
+      modal: {
+        ondismiss: function(){ toast('Payment cancel ho gaya'); }
+      }
+    };
+
+    try{
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function(){ toast('Payment fail ho gaya, dobara try karein'); });
+      rzp.open();
+    }catch(e){
+      toast('Kuch galat ho gaya, dobara try karein');
+    }
+  });
+
+  /* ===================== GUIDE MODAL ===================== */
+  function openGuide(){ $('guideModal').classList.add('open'); }
+  function closeGuide(){ $('guideModal').classList.remove('open'); }
+  $('guideBtn').addEventListener('click', openGuide);
+  $('guideLink').addEventListener('click', (e)=>{ e.preventDefault(); openGuide(); });
+  $('closeGuide').addEventListener('click', closeGuide);
+  $('guideModal').addEventListener('click', (e)=>{ if(e.target.id === 'guideModal') closeGuide(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeGuide(); });
+
+  /* ===================== TOAST ===================== */
+  let toastTimer;
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2800);
+  }
+
+  /* ===================== INIT ===================== */
+  refreshStatusUI();
+  renderHistory();
+
+  // First-visit guide auto-open
+  try{
+    if(!localStorage.getItem('ppb_seen_guide')){
+      setTimeout(openGuide, 900);
+      localStorage.setItem('ppb_seen_guide', 'true');
+    }
+  }catch(e){}
+
+})();
+</script>
+
+</body>
+</html>
